@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <title>CandyGO</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <h1 class="logo logo-baidu" aria-label="CandyGO">
+      <span class="candy">Candy</span><span class="go">GO</span>
+    </h1>
+
+    <form action="/search" class="search search-baidu" autocomplete="off">
+      <div class="search-row">
+        <input
+          id="search"
+          type="text"
+          name="q"
+          placeholder="Search..."
+          autofocus
+        />
+        <button class="btn-search" type="submit" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="suggestions" role="listbox" aria-label="Suggestions"></div>
+    </form>
+
+    <script src="/static/search.js" defer></script>
+  </body>
+</html>

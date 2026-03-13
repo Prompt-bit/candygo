@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Admin - CandyGO</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body class="admin-page">
+    <main class="admin">
+      <header class="admin-head">
+        <div>
+          <h1 class="admin-title">CandyGO Admin</h1>
+          <div class="admin-sub">Manage crawl seed URLs used by the auto-crawler.</div>
+          {% if token_required %}
+          <div class="admin-sub">Protected by <code>CANDYGO_ADMIN_TOKEN</code>.</div>
+          {% endif %}
+        </div>
+        <form method="post" action="/admin/logout">
+          <input class="hp" name="email" tabindex="-1" autocomplete="off" />
+          <button class="admin-btn secondary" type="submit">Logout</button>
+        </form>
+      </header>
+
+      <section class="admin-card">
+        <h2 class="admin-h2">Add Seed</h2>
+        <form method="post" action="/admin/seeds/add" class="admin-row">
+          <input class="hp" name="email" tabindex="-1" autocomplete="off" />
+          <input name="url" placeholder="https://example.com" />
+          <button class="admin-btn" type="submit">Add</button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <h2 class="admin-h2">Seeds</h2>
+        {% if seeds|length == 0 %}
+        <div class="admin-empty">No seeds yet.</div>
+        {% else %}
+        <div class="seed-list">
+          {% for s in seeds %}
+          <div class="seed">
+            <div class="seed-main">
+              <div class="seed-url">{{ s.url }}</div>
+              <div class="seed-meta">
+                <span class="pill {{ 'on' if s.enabled else 'off' }}">
+                  {{ 'Enabled' if s.enabled else 'Disabled' }}
+                </span>
+                <span class="seed-time">{{ s.created_at }}</span>
+              </div>
+            </div>
+            <div class="seed-actions">
+              <form method="post" action="/admin/seeds/toggle/{{ s.id }}">
+                <input class="hp" name="email" tabindex="-1" autocomplete="off" />
+                <button class="admin-btn secondary" type="submit">
+                  {{ 'Disable' if s.enabled else 'Enable' }}
+                </button>
+              </form>
+              <form method="post" action="/admin/seeds/delete/{{ s.id }}">
+                <input class="hp" name="email" tabindex="-1" autocomplete="off" />
+                <button class="admin-btn danger" type="submit">Delete</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </section>
+
+      <section class="admin-card">
+        <h2 class="admin-h2">Shortcuts (show in search)</h2>
+        <form method="post" action="/admin/shortcuts/add" class="admin-row">
+          <input class="hp" name="email" tabindex="-1" autocomplete="off" />
+          <input name="title" placeholder="Title (e.g. YouTube)" />
+          <input name="url" placeholder="https://www.youtube.com/" />
+          <input name="keywords" placeholder="keywords (e.g. video music)" />
+          <button class="admin-btn" type="submit">Add</button>
+        </form>
+
+        {% if shortcuts|length == 0 %}
+        <div class="admin-empty" style="margin-top: 10px;">No shortcuts yet.</div>
+        {% else %}
+        <div class="seed-list" style="margin-top: 10px;">
+          {% for s in shortcuts %}
+          {% set sponsored = ('study buds' in (s.title|lower)) or ('studybuds' in (s.url|lower)) or ('study-buds' in (s.url|lower)) %}
+          <div class="seed">
+            <div class="seed-main">
+              <div class="seed-url">
+                {{ s.title }} — {{ s.url }}
+                {% if sponsored %}
+                <span class="badge sponsored">Sponsored</span>
+                {% endif %}
+              </div>
+              <div class="seed-meta">
+                <span class="pill {{ 'on' if s.enabled else 'off' }}">
+                  {{ 'Enabled' if s.enabled else 'Disabled' }}
+                </span>
+                <span class="seed-time">{{ s.keywords }}</span>
+              </div>
+            </div>
+            <div class="seed-actions">
+              <form method="post" action="/admin/shortcuts/toggle/{{ s.id }}">
+                <input class="hp" name="email" tabindex="-1" autocomplete="off" />
+                <button class="admin-btn secondary" type="submit">
+                  {{ 'Disable' if s.enabled else 'Enable' }}
+                </button>
+              </form>
+              <form method="post" action="/admin/shortcuts/delete/{{ s.id }}">
+                <input class="hp" name="email" tabindex="-1" autocomplete="off" />
+                <button class="admin-btn danger" type="submit">Delete</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </section>
+
+      <div class="admin-foot">
+        <a href="/">Back to search</a>
+      </div>
+    </main>
+  </body>
+</html>

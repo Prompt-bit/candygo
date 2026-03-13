@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Admin Login - CandyGO</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body class="admin-page">
+    <main class="admin">
+      <h1 class="admin-title">Admin Login</h1>
+      <form method="post" class="admin-card">
+        <label class="admin-label" for="token">Admin token</label>
+        <input id="token" name="token" type="password" placeholder="CANDYGO_ADMIN_TOKEN" />
+        {% if error %}
+        <div class="admin-error">{{ error }}</div>
+        {% endif %}
+        <button class="admin-btn" type="submit">Login</button>
+      </form>
+      <div class="admin-foot">
+        <a href="/">Back to search</a>
+      </div>
+    </main>
+  </body>
+</html>
+
