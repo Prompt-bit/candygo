@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
   <head>
-    <title>{{ query }} - CandyGO</title>
+    <title>{{ query }} - Orbit</title>
     <link rel="stylesheet" href="/static/style.css" />
     <link
       rel="stylesheet"
@@ -11,10 +11,10 @@
 
   <body class="results-page">
     <header class="topbar">
-      <a class="brand logo-baidu" href="/" aria-label="CandyGO">
-        <span class="candy">Candy</span><span class="go">GO</span>
+      <a class="brand logo-orbit" href="/" aria-label="Orbit">
+        <span class="candy">Orbit</span><span class="go">Search</span>
       </a>
-      <form action="/search" class="top-search search-baidu" autocomplete="off">
+      <form action="/search" class="top-search search-orbit" autocomplete="off">
         <div class="search-row">
           <input
             id="search"
@@ -31,130 +31,164 @@
         <div id="suggestions" role="listbox" aria-label="Suggestions"></div>
       </form>
     </header>
-
-    <main class="results">
-      {% if query %}
-      <div class="meta">
-        About {{ total }} result{{ '' if total == 1 else 's' }} for
-        <span class="q">"{{ query }}"</span>
-      </div>
-      {% endif %}
-
-      {% if not query %}
-      <div class="empty">Type something to search.</div>
-      {% elif results|length == 0 %}
-      {% if shortcuts and shortcuts|length > 0 %}
-      <div class="section-title">Shortcuts</div>
-      {% for s in shortcuts %}
-      {% set sponsored = ('study buds' in (s.title|lower)) or ('studybuds' in (s.url|lower)) or ('study-buds' in (s.url|lower)) %}
-      <div class="result shortcut">
-        <div class="result-row">
-          {% if s.thumb_url %}
-          <img
-            class="thumb favicon"
-            src="{{ s.thumb_url }}"
-            alt=""
-            loading="lazy"
-            referrerpolicy="no-referrer"
-            onerror="this.style.display='none'"
-          />
-          {% endif %}
-          <div class="result-main">
-            <div class="url">{{ s.url }}</div>
-            <div class="title-row">
-              <a class="title" href="{{ s.url }}" target="_blank" rel="noreferrer">
-                {{ s.title }}
-              </a>
-              {% if sponsored %}
-              <span class="badge sponsored">Sponsored</span>
-              {% endif %}
-            </div>
-            <div class="snippet muted">Pinned shortcut</div>
-          </div>
+    <div class="results-layout">
+      <main class="results">
+        {% if query %}
+        <div class="meta">
+          About {{ total }} result{{ '' if total == 1 else 's' }} for
+          <span class="q">"{{ query }}"</span>
         </div>
-      </div>
-      {% endfor %}
-      {% endif %}
-      <div class="empty">No indexed results found.</div>
-      {% else %}
-      {% if shortcuts and shortcuts|length > 0 %}
-      <div class="section-title">Shortcuts</div>
-      {% for s in shortcuts %}
-      {% set sponsored = ('study buds' in (s.title|lower)) or ('studybuds' in (s.url|lower)) or ('study-buds' in (s.url|lower)) %}
-      <div class="result shortcut">
-        <div class="result-row">
-          {% if s.thumb_url %}
-          <img
-            class="thumb favicon"
-            src="{{ s.thumb_url }}"
-            alt=""
-            loading="lazy"
-            referrerpolicy="no-referrer"
-            onerror="this.style.display='none'"
-          />
-          {% endif %}
-          <div class="result-main">
-            <div class="url">{{ s.url }}</div>
-            <div class="title-row">
-              <a class="title" href="{{ s.url }}" target="_blank" rel="noreferrer">
-                {{ s.title }}
-              </a>
-              {% if sponsored %}
-              <span class="badge sponsored">Sponsored</span>
-              {% endif %}
-            </div>
-            <div class="snippet muted">Pinned shortcut</div>
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-      <div class="section-title">Results</div>
-      {% endif %}
-      {% for r in results %}
-      {% set sponsored = ('study buds' in (r.title|lower)) or ('studybuds' in (r.url|lower)) or ('study-buds' in (r.url|lower)) %}
-      <div class="result">
-        <div class="result-row">
-          {% if r.thumb_url %}
-          <img
-            class="thumb {{ 'favicon' if r.thumb_kind == 'favicon' else '' }}"
-            src="{{ r.thumb_url }}"
-            alt=""
-            loading="lazy"
-            referrerpolicy="no-referrer"
-            onerror="this.style.display='none'"
-          />
-          {% endif %}
-          <div class="result-main">
-            <div class="url">{{ r.url }}</div>
-            <div class="title-row">
-              <a class="title" href="{{ r.url }}" target="_blank" rel="noreferrer">
-                {{ r.title }}
-              </a>
-              {% if sponsored %}
-              <span class="badge sponsored">Sponsored</span>
-              {% endif %}
-            </div>
-            {% if r.snippet %}
-            <div class="snippet">{{ r.snippet|safe }}</div>
+        {% endif %} {% if not query %}
+        <div class="empty">Type something to search.</div>
+        {% elif results|length == 0 %} {% if shortcuts and shortcuts|length > 0
+        %}
+        <div class="section-title">Shortcuts</div>
+        {% for s in shortcuts %} {% set sponsored = ('study buds' in
+        (s.title|lower)) or ('studybuds' in (s.url|lower)) or ('study-buds' in
+        (s.url|lower)) %}
+        <div class="result shortcut">
+          <div class="result-row">
+            {% if s.thumb_url %}
+            <img
+              class="thumb favicon"
+              src="{{ s.thumb_url }}"
+              alt=""
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display = 'none'"
+            />
             {% endif %}
+            <div class="result-main">
+              <div class="url">{{ s.url }}</div>
+              <div class="title-row">
+                <a
+                  class="title"
+                  href="{{ s.url }}"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {{ s.title }}
+                </a>
+                {% if sponsored %}
+                <span class="badge sponsored">Sponsored</span>
+                {% endif %}
+              </div>
+              <div class="snippet muted">Pinned shortcut</div>
+            </div>
           </div>
         </div>
-      </div>
-      {% endfor %}
+        {% endfor %} {% endif %}
+        <div class="empty">No indexed results found.</div>
+        {% else %} {% if shortcuts and shortcuts|length > 0 %}
+        <div class="section-title">Shortcuts</div>
+        {% for s in shortcuts %} {% set sponsored = ('study buds' in
+        (s.title|lower)) or ('studybuds' in (s.url|lower)) or ('study-buds' in
+        (s.url|lower)) %}
+        <div class="result shortcut">
+          <div class="result-row">
+            {% if s.thumb_url %}
+            <img
+              class="thumb favicon"
+              src="{{ s.thumb_url }}"
+              alt=""
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display = 'none'"
+            />
+            {% endif %}
+            <div class="result-main">
+              <div class="url">{{ s.url }}</div>
+              <div class="title-row">
+                <a
+                  class="title"
+                  href="{{ s.url }}"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {{ s.title }}
+                </a>
+                {% if sponsored %}
+                <span class="badge sponsored">Sponsored</span>
+                {% endif %}
+              </div>
+              <div class="snippet muted">Pinned shortcut</div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+        <div class="section-title">Results</div>
+        {% endif %} {% for r in results %} {% set sponsored = ('study buds' in
+        (r.title|lower)) or ('studybuds' in (r.url|lower)) or ('study-buds' in
+        (r.url|lower)) %}
+        <div class="result">
+          <div class="result-row">
+            {% if r.thumb_url %}
+            <img
+              class="thumb {{ 'favicon' if r.thumb_kind == 'favicon' else '' }}"
+              src="{{ r.thumb_url }}"
+              alt=""
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display = 'none'"
+            />
+            {% endif %}
+            <div class="result-main">
+              <div class="url">{{ r.url }}</div>
+              <div class="title-row">
+                <a
+                  class="title"
+                  href="{{ r.url }}"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {{ r.title }}
+                </a>
+                {% if sponsored %}
+                <span class="badge sponsored">Sponsored</span>
+                {% endif %}
+              </div>
+              {% if r.snippet %}
+              <div class="snippet">{{ r.snippet|safe }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %} {% if total > per_page %}
+        <nav class="pager" aria-label="Pagination">
+          {% if page > 1 %}
+          <a href="/search?q={{ query|urlencode }}&page={{ page - 1 }}">Prev</a>
+          {% endif %}
+          <span>Page {{ page }}</span>
+          {% if page * per_page < total %}
+          <a href="/search?q={{ query|urlencode }}&page={{ page + 1 }}">Next</a>
+          {% endif %}
+        </nav>
+        {% endif %} {% endif %}
+      </main>
+      {% if entity %}
+      <aside class="knowledge-panel">
+        {% if entity.image %}
+        <img
+          src="{{ entity.image }}"
+          alt="{{ entity.name }}"
+          class="knowledge-image"
+        />
+        {% endif %}
 
-      {% if total > per_page %}
-      <nav class="pager" aria-label="Pagination">
-        {% if page > 1 %}
-        <a href="/search?q={{ query|urlencode }}&page={{ page - 1 }}">Prev</a>
-        {% endif %}
-        <span>Page {{ page }}</span>
-        {% if page * per_page < total %}
-        <a href="/search?q={{ query|urlencode }}&page={{ page + 1 }}">Next</a>
-        {% endif %}
-      </nav>
+        <h2>{{ entity.name }}</h2>
+        <span>{{ entity.type }}</span>
+
+        <p>{{ entity.description }}</p>
+
+        {% if entity.facts %} {% for label, value in entity.facts.items() %}
+        <p>
+          <strong>{{ label }}:</strong>
+          {{ value }}
+        </p>
+        {% endfor %} {% endif %}
+      </aside>
       {% endif %}
-      {% endif %}
-    </main>
+    </div>
 
     <script src="/static/search.js" defer></script>
   </body>

@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Orbit",
+    "type": "Search Engine",
+    "description": "Orbit is a fast and simple search engine for exploring the web.",
+    "image": "/static/orbit.png",
+    "facts": {
+      "Status": "Active"
+    }
+  },
+  {
+    "name": "BitCode",
+    "type": "Software Company",
+    "description": "BitCode is a technology project focused on building developer tools, software, and digital experiences.",
+    "image": "/static/bitcode.png",
+    "facts": {
+      "Status": "Active"
+    }
+  },
+  {
+    "name": "Yuuhuu Wittika",
+    "type": "Embryologist",
+    "description": "Yuuhuu Wittika keeps most of her profile private, so she doesn't have a bio yet!",
+    "image": "/static/yw.jpg",
+    "facts": {
+      "Status": "Alive"
+    }
+  }
+]

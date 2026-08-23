@@ -32,11 +32,31 @@ from ranker import (
     toggle_shortcut,
 )
 
+import json
+import re
+
+def find_entity(query):
+    try:
+        with open("panel_data.json", "r", encoding="utf-8") as f:
+            entities = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+
+    query = query.strip().lower()
+
+    for entity in entities:
+        name = entity.get("name", "").strip().lower()
+
+        if name and re.search(rf"\b{re.escape(name)}\b", query):
+            return entity
+
+    return None
+
 app = Flask(__name__)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.environ.get("CANDYGO_DB", os.path.join(BASE_DIR, "database.db"))
+DB_PATH = os.environ.get("Orbit_DB", os.path.join(BASE_DIR, "database.db"))
 _auto_crawl_started = False
-app.secret_key = os.environ.get("CANDYGO_SECRET_KEY", "dev-secret-key-change-me")
+app.secret_key = os.environ.get("Orbit_SECRET_KEY", "dev-secret-key-change-me")
 _rate_lock = threading.Lock()
 _rate_state: dict[tuple[str, str], tuple[int, float]] = {}
 _crawl_wakeup = threading.Event()
@@ -54,10 +74,10 @@ def start_auto_crawler() -> None:
     if _auto_crawl_started:
         return
 
-    interval_s = float(os.environ.get("CANDYGO_CRAWL_INTERVAL_S", "600"))
-    max_pages = int(os.environ.get("CANDYGO_CRAWL_MAX_PAGES", "50"))
-    same_host = _env_bool("CANDYGO_CRAWL_SAME_HOST", True)
-    delay_s = float(os.environ.get("CANDYGO_CRAWL_DELAY_S", "0.25"))
+    interval_s = float(os.environ.get("Orbit_CRAWL_INTERVAL_S", "600"))
+    max_pages = int(os.environ.get("Orbit_CRAWL_MAX_PAGES", "50"))
+    same_host = _env_bool("Orbit_CRAWL_SAME_HOST", True)
+    delay_s = float(os.environ.get("Orbit_CRAWL_DELAY_S", "0.25"))
 
     def loop() -> None:
         while True:
@@ -67,7 +87,7 @@ def start_auto_crawler() -> None:
                     enabled = [s["url"] for s in get_seeds(conn) if s["enabled"]]
                     seeds = enabled
                     if not seeds:
-                        seeds_raw = os.environ.get("CANDYGO_SEEDS", "").strip()
+                        seeds_raw = os.environ.get("Orbit_SEEDS", "").strip()
                         seeds = [
                             s
                             for s in seeds_raw.split()
@@ -91,7 +111,7 @@ def start_auto_crawler() -> None:
             _crawl_wakeup.wait(timeout=max(5.0, interval_s))
             _crawl_wakeup.clear()
 
-    t = threading.Thread(target=loop, name="CandyGO-AutoCrawler", daemon=True)
+    t = threading.Thread(target=loop, name="Orbit-AutoCrawler", daemon=True)
     t.start()
     _auto_crawl_started = True
 
@@ -125,9 +145,18 @@ def results():
     offset = (page - 1) * per_page
 
     shortcuts = search_shortcuts(get_db(), q, limit=3)
-    items, total = search_pages(get_db(), q, limit=per_page, offset=offset)
+    items, total = search_pages(
+        get_db(),
+        q,
+        limit=per_page,
+        offset=offset
+    )
+
     for item in items:
         item["snippet"] = Markup(item.get("snippet") or "")
+
+    # Find a matching knowledge panel
+    entity = find_entity(q)
 
     return render_template(
         "results.html",
@@ -137,6 +166,7 @@ def results():
         total=total,
         page=page,
         per_page=per_page,
+        entity=entity,
     )
 
 
@@ -146,7 +176,7 @@ def suggest():
     return jsonify({"suggestions": suggest_terms(get_db(), q, limit=8)})
 
 def _admin_token() -> str:
-    return os.environ.get("CANDYGO_ADMIN_TOKEN", "").strip()
+    return os.environ.get("Orbit_ADMIN_TOKEN", "").strip()
 
 
 def _is_admin() -> bool:
@@ -336,4 +366,4 @@ if __name__ == "__main__":
     # Only start background threads in the child.
     if os.environ.get("WERKZEUG_RUN_MAIN") == "true" or not _env_bool("FLASK_DEBUG", False):
         start_auto_crawler()
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port="5050", debug=True)

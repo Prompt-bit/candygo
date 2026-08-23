@@ -50,7 +50,7 @@ def crawl(
     same_host: bool = True,
     delay_s: float = 0.25,
     timeout_s: float = 10.0,
-    user_agent: str = "CandyGO/0.1 educational crawler",
+    user_agent: str = "Orbit/0.1 educational crawler",
 ) -> CrawlStats:
     ensure_schema(conn)
 

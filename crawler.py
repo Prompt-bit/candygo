@@ -6,7 +6,7 @@ from crawler_engine import crawl
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description="CandyGO crawler + indexer (SQLite FTS5).")
+    p = argparse.ArgumentParser(description="Orbit crawler + indexer (SQLite FTS5).")
     base_dir = os.path.dirname(os.path.abspath(__file__))
     default_db = os.path.join(base_dir, "database.db")
     p.add_argument(

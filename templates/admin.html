@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
   <head>
-    <title>Admin - CandyGO</title>
+    <title>Admin - Orbit</title>
     <link rel="stylesheet" href="/static/style.css" />
   </head>
 
@@ -9,10 +9,14 @@
     <main class="admin">
       <header class="admin-head">
         <div>
-          <h1 class="admin-title">CandyGO Admin</h1>
-          <div class="admin-sub">Manage crawl seed URLs used by the auto-crawler.</div>
+          <h1 class="admin-title">Orbit Admin</h1>
+          <div class="admin-sub">
+            Manage crawl seed URLs used by the auto-crawler.
+          </div>
           {% if token_required %}
-          <div class="admin-sub">Protected by <code>CANDYGO_ADMIN_TOKEN</code>.</div>
+          <div class="admin-sub">
+            Protected by <code>Orbit_ADMIN_TOKEN</code>.
+          </div>
           {% endif %}
         </div>
         <form method="post" action="/admin/logout">
@@ -49,13 +53,23 @@
             </div>
             <div class="seed-actions">
               <form method="post" action="/admin/seeds/toggle/{{ s.id }}">
-                <input class="hp" name="email" tabindex="-1" autocomplete="off" />
+                <input
+                  class="hp"
+                  name="email"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
                 <button class="admin-btn secondary" type="submit">
                   {{ 'Disable' if s.enabled else 'Enable' }}
                 </button>
               </form>
               <form method="post" action="/admin/seeds/delete/{{ s.id }}">
-                <input class="hp" name="email" tabindex="-1" autocomplete="off" />
+                <input
+                  class="hp"
+                  name="email"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
                 <button class="admin-btn danger" type="submit">Delete</button>
               </form>
             </div>
@@ -76,16 +90,18 @@
         </form>
 
         {% if shortcuts|length == 0 %}
-        <div class="admin-empty" style="margin-top: 10px;">No shortcuts yet.</div>
+        <div class="admin-empty" style="margin-top: 10px">
+          No shortcuts yet.
+        </div>
         {% else %}
-        <div class="seed-list" style="margin-top: 10px;">
-          {% for s in shortcuts %}
-          {% set sponsored = ('study buds' in (s.title|lower)) or ('studybuds' in (s.url|lower)) or ('study-buds' in (s.url|lower)) %}
+        <div class="seed-list" style="margin-top: 10px">
+          {% for s in shortcuts %} {% set sponsored = ('study buds' in
+          (s.title|lower)) or ('studybuds' in (s.url|lower)) or ('study-buds' in
+          (s.url|lower)) %}
           <div class="seed">
             <div class="seed-main">
               <div class="seed-url">
-                {{ s.title }} — {{ s.url }}
-                {% if sponsored %}
+                {{ s.title }} — {{ s.url }} {% if sponsored %}
                 <span class="badge sponsored">Sponsored</span>
                 {% endif %}
               </div>
@@ -98,13 +114,23 @@
             </div>
             <div class="seed-actions">
               <form method="post" action="/admin/shortcuts/toggle/{{ s.id }}">
-                <input class="hp" name="email" tabindex="-1" autocomplete="off" />
+                <input
+                  class="hp"
+                  name="email"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
                 <button class="admin-btn secondary" type="submit">
                   {{ 'Disable' if s.enabled else 'Enable' }}
                 </button>
               </form>
               <form method="post" action="/admin/shortcuts/delete/{{ s.id }}">
-                <input class="hp" name="email" tabindex="-1" autocomplete="off" />
+                <input
+                  class="hp"
+                  name="email"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
                 <button class="admin-btn danger" type="submit">Delete</button>
               </form>
             </div>

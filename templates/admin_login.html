@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
   <head>
-    <title>Admin Login - CandyGO</title>
+    <title>Admin Login - Orbit</title>
     <link rel="stylesheet" href="/static/style.css" />
   </head>
 
@@ -10,7 +10,12 @@
       <h1 class="admin-title">Admin Login</h1>
       <form method="post" class="admin-card">
         <label class="admin-label" for="token">Admin token</label>
-        <input id="token" name="token" type="password" placeholder="CANDYGO_ADMIN_TOKEN" />
+        <input
+          id="token"
+          name="token"
+          type="password"
+          placeholder="Orbit_ADMIN_TOKEN"
+        />
         {% if error %}
         <div class="admin-error">{{ error }}</div>
         {% endif %}
@@ -22,4 +27,3 @@
     </main>
   </body>
 </html>
-

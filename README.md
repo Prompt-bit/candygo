@@ -1,6 +1,6 @@
-# CandyGO (mini search engine)
+# Orbit (mini search engine)
 
-CandyGO is a tiny Flask + SQLite search engine:
+Orbit is a tiny Flask + SQLite search engine:
 
 - Crawl web pages into `database.db`
 - Index with SQLite FTS5 (BM25 ranking)
@@ -29,22 +29,22 @@ Open `http://127.0.0.1:5000`.
 
 ## Auto-crawler (optional)
 
-When running `python main.py`, CandyGO can crawl in the background.
+When running `python main.py`, Orbit can crawl in the background.
 
-It uses seeds from the Admin panel first (see below). If none are enabled there, it falls back to `CANDYGO_SEEDS`.
+It uses seeds from the Admin panel first (see below). If none are enabled there, it falls back to `Orbit_SEEDS`.
 
 Background crawl settings:
 
-- `CANDYGO_SEEDS` (space-separated URLs)
-- `CANDYGO_CRAWL_INTERVAL_S` (default `600`)
-- `CANDYGO_CRAWL_MAX_PAGES` (default `50`)
-- `CANDYGO_CRAWL_SAME_HOST` (default `true`)
-- `CANDYGO_CRAWL_DELAY_S` (default `0.25`)
+- `Orbit_SEEDS` (space-separated URLs)
+- `Orbit_CRAWL_INTERVAL_S` (default `600`)
+- `Orbit_CRAWL_MAX_PAGES` (default `50`)
+- `Orbit_CRAWL_SAME_HOST` (default `true`)
+- `Orbit_CRAWL_DELAY_S` (default `0.25`)
 
 Example:
 
 ```bash
-set CANDYGO_SEEDS=http://example.com
+set Orbit_SEEDS=http://example.com
 python main.py
 ```
 
@@ -54,6 +54,5 @@ Open `http://127.0.0.1:5000/admin` to add/enable/disable/delete seed URLs.
 
 Optional protection:
 
-- Set `CANDYGO_ADMIN_TOKEN` to require login.
-- Set `CANDYGO_SECRET_KEY` so sessions stay stable across restarts.
-
+- Set `Orbit_ADMIN_TOKEN` to require login.
+- Set `Orbit_SECRET_KEY` so sessions stay stable across restarts.
