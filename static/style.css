@@ -185,9 +185,9 @@ body {
 }
 
 .results {
-  max-width: 900px;
-  margin: 18px auto 40px;
-  padding: 0 16px;
+  max-width: 760px;
+  margin: 24px 0 40px;
+  padding: 0;
 }
 
 .meta {
@@ -202,11 +202,11 @@ body {
 }
 
 .result {
-  border: 1px solid grey;
-  box-shadow: 5px 5px 5px grey;
-  margin: 15px;
-  padding: 20px;
-  border-radius: 25px;
+  margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .result-row {
@@ -554,12 +554,11 @@ mark {
 .results-layout {
   display: flex;
   align-items: flex-start;
-  gap: 40px;
-  width: 100%;
-  padding: 0 40px;
-  box-sizing: border-box;
+  gap: 56px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 32px;
 }
-
 .search-results {
   flex: 1;
   min-width: 0;

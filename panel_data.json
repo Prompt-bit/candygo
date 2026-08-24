@@ -5,7 +5,8 @@
     "description": "Orbit is a fast and simple search engine for exploring the web.",
     "image": "/static/orbit.png",
     "facts": {
-      "Status": "Active"
+      "Status": "Active",
+      "Founded": "Prompt Phawach"
     }
   },
   {
@@ -14,7 +15,8 @@
     "description": "BitCode is a technology project focused on building developer tools, software, and digital experiences.",
     "image": "/static/bitcode.png",
     "facts": {
-      "Status": "Active"
+      "Status": "Active",
+      "Founded": "Prompt Phawach & Prime Phatin"
     }
   },
   {
@@ -24,6 +26,16 @@
     "image": "/static/yw.jpg",
     "facts": {
       "Status": "Alive"
+    }
+  },
+  {
+    "name": "YouTube",
+    "type": "Video sharing platform",
+    "description": "YouTube is an online platform for watching, uploading, and sharing videos. It was founded in 2005 by Steve Chen, Chad Hurley, and Jawed Karim, and was acquired by Google in 2006.",
+    "image": "static/youtube.avif",
+    "facts": {
+      "Status": "Active",
+      "Founded": "Jawed Karim, Steve Chen and Chad Hurley"
     }
   }
 ]
