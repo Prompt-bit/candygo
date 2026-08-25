@@ -25,7 +25,18 @@
     "description": "Yuuhuu Wittika keeps most of her profile private, so she doesn't have a bio yet!",
     "image": "/static/yw.jpg",
     "facts": {
-      "Status": "Alive"
+      "Status": "Alive",
+      "Organization": "Jetanin Institute of Assisted Reproduction"
+    }
+  },
+  {
+    "name": "Decha Panjawatanakul",
+    "type": "Salesman",
+    "description": "Decha Panjawatanakul keeps most of his profile private, so he doesn't have a bio yet!",
+    "image": "/static/no.png",
+    "facts": {
+      "Status": "Alive",
+      "Organization": "Kim Pai (No Information Provided for this Organization"
     }
   },
   {
@@ -36,6 +47,26 @@
     "facts": {
       "Status": "Active",
       "Founded": "Jawed Karim, Steve Chen and Chad Hurley"
+    }
+  },
+  {
+    "name": "Google",
+    "type": "Search Engine",
+    "description": "Google is a technology company and search engine owned by Alphabet Inc. It provides products and services including Search, Gmail, Google Maps, Google Drive, YouTube, and Android.",
+    "image": "https://www.gstatic.com/identity/boq/policies/privacy/tos_2024/02-your-relationship-with-google-lightmode.svg",
+    "facts": {
+      "Status": "Active",
+      "Founded": "Larry Page & Sergey Brin"
+    }
+  },
+  {
+    "name": "Jetanin",
+    "type": "Hospital",
+    "description": "Jetanin Institude of Assisted Reproduction keeps most of their profile private, so they don't have a bio yet! Ask them!",
+    "image": "static/jetanin.webp",
+    "facts": {
+      "Status": "Active",
+      "Founded": "Dr. Jongjate Aojanepong"
     }
   }
 ]

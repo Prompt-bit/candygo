@@ -1,6 +1,7 @@
 <!doctype html>
 <html>
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ query }} - Orbit</title>
     <link rel="stylesheet" href="/static/style.css" />
     <link
@@ -19,25 +20,28 @@
       <a class="brand logo-orbit" href="/" aria-label="Orbit">
         <span class="candy">Orbit</span><span class="go">Search</span>
       </a>
-      <form action="/search" class="top-search search-orbit" autocomplete="off">
-        <div class="search-row">
-          <input
-            id="search"
-            type="text"
-            name="q"
-            value="{{ query }}"
-            placeholder="Search..."
-          />
-          <button class="btn-search" type="submit" aria-label="Search">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          </button>
-        </div>
-        <input type="hidden" name="page" value="1" />
-        <div id="suggestions" role="listbox" aria-label="Suggestions"></div>
-      </form>
     </header>
     <div class="results-layout">
       <main class="results">
+        <form
+          action="/search"
+          class="results-search search-orbit"
+          autocomplete="off"
+        >
+          <div class="search-row">
+            <input
+              id="search"
+              type="text"
+              name="q"
+              value="{{ query }}"
+              placeholder="Search..."
+            />
+
+            <button class="btn-search" type="submit" aria-label="Search">
+              <i class="fa fa-search"></i>
+            </button>
+          </div>
+        </form>
         {% if query %}
         <div class="meta">
           About {{ total }} result{{ '' if total == 1 else 's' }} for
