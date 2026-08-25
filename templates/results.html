@@ -20,6 +20,18 @@
       <a class="brand logo-orbit" href="/" aria-label="Orbit">
         <span class="candy">Orbit</span><span class="go">Search</span>
       </a>
+      <nav class="media-tabs" aria-label="Search type">
+        <a
+          href="/search?q={{ query|urlencode }}&type=all"
+          class="tab{% if active_tab == 'all' %} active{% endif %}"
+          >All</a
+        >
+        <a
+          href="/search?q={{ query|urlencode }}&type=images"
+          class="tab{% if active_tab == 'images' %} active{% endif %}"
+          >Images</a
+        >
+      </nav>
     </header>
     <div class="results-layout">
       <main class="results">
@@ -47,7 +59,8 @@
           About {{ total }} result{{ '' if total == 1 else 's' }} for
           <span class="q">"{{ query }}"</span>
         </div>
-        {% endif %} {% if entity and entity.overview and entity.overview|trim %}
+        {% endif %} {% if entity and entity.overview and entity.overview|trim
+        and active_tab == 'all' %}
         <section class="overview" aria-labelledby="overview-title">
           <div class="overview-label" id="overview-title">AI Overview</div>
           <p class="overview-text">{{ entity.overview }}</p>
@@ -58,6 +71,36 @@
         </section>
         {% endif %} {% if not query %}
         <div class="empty">Type something to search.</div>
+        {% elif active_tab == 'images' %} {% if media_results|length == 0 %}
+        <div class="empty">No image results found.</div>
+        {% else %}
+        <div class="media-grid images-grid">
+          {% for item in media_results %}
+          <a
+            class="media-card image-card"
+            href="{{ item.url }}"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <img
+              src="{{ item.image }}"
+              alt="{{ item.title }}"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.classList.add('broken-image');
+              "
+            />
+            <div class="media-meta">
+              <div class="media-title">{{ item.title }}</div>
+              <div class="media-source">{{ item.source }}</div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %} {% elif active_tab == 'videos' %}
+        <div class="empty">No video results available.</div>
         {% elif results|length == 0 %} {% if shortcuts and shortcuts|length > 0
         %}
         <div class="section-title">Shortcuts</div>
@@ -174,16 +217,22 @@
         {% endfor %} {% if total > per_page %}
         <nav class="pager" aria-label="Pagination">
           {% if page > 1 %}
-          <a href="/search?q={{ query|urlencode }}&page={{ page - 1 }}">Prev</a>
+          <a
+            href="/search?q={{ query|urlencode }}&page={{ page - 1 }}&type={{ active_tab }}"
+            >Prev</a
+          >
           {% endif %}
           <span>Page {{ page }}</span>
           {% if page * per_page < total %}
-          <a href="/search?q={{ query|urlencode }}&page={{ page + 1 }}">Next</a>
+          <a
+            href="/search?q={{ query|urlencode }}&page={{ page + 1 }}&type={{ active_tab }}"
+            >Next</a
+          >
           {% endif %}
         </nav>
         {% endif %} {% endif %}
       </main>
-      {% if entity %}
+      {% if entity and active_tab == 'all' %}
       <aside class="knowledge-panel">
         {% if entity.image %}
         <img

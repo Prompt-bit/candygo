@@ -77,6 +77,11 @@ def crawl(
             title = (soup.title.string or "").strip() if soup.title else url
             text = soup.get_text(" ", strip=True).lower()
             image_url = _pick_image_url(soup, url)
+            image_alt_text = ""
+            image_source_page = url
+            img_tag = soup.find("img")
+            if img_tag is not None:
+                image_alt_text = str(img_tag.get("alt") or "").strip()
 
             upsert_page(
                 conn,
@@ -84,6 +89,8 @@ def crawl(
                 url=url,
                 content=text,
                 image_url=image_url,
+                image_alt_text=image_alt_text or None,
+                image_source_page=image_source_page,
             )
             conn.commit()
             indexed += 1

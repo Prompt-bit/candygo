@@ -1,7 +1,9 @@
 import os
+import re
 import sqlite3
 import threading
 import time
+from urllib.parse import urlparse
 
 from flask import (
     Flask,
@@ -34,7 +36,57 @@ from ranker import (
 
 import json
 import random
-import re
+
+
+def _domain_name(url: str) -> str:
+    try:
+        parsed = urlparse(url or "")
+        return parsed.netloc or "Source"
+    except Exception:
+        return "Source"
+
+
+def _plain_text(value):
+    if value is None:
+        return ""
+    text = str(value)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return " ".join(text.split())
+
+
+def _build_media_results(items, kind: str):
+    output = []
+    for item in items:
+        page_url = str(item.get("url") or "").strip()
+        if not page_url:
+            continue
+
+        if kind == "images":
+            image_url = item.get("image_url") or item.get("thumb_url") or item.get("favicon_url")
+            if not image_url:
+                continue
+            output.append(
+                {
+                    "image": image_url,
+                    "title": item.get("title") or page_url,
+                    "source": _domain_name(page_url),
+                    "url": page_url,
+                }
+            )
+        else:
+            thumb = item.get("image_url") or item.get("thumb_url") or item.get("favicon_url")
+            output.append(
+                {
+                    "thumbnail": thumb,
+                    "title": item.get("title") or page_url,
+                    "site": _domain_name(page_url),
+                    "description": _plain_text(item.get("snippet") or ""),
+                    "duration": item.get("duration") or None,
+                    "url": page_url,
+                }
+            )
+    return output
+
 
 def find_entity(query):
     try:
@@ -152,6 +204,9 @@ def home():
 @app.route("/search")
 def results():
     q = request.args.get("q", "").strip()
+    tab_type = (request.args.get("type", "all") or "all").strip().lower()
+    if tab_type not in {"all", "images", "videos"}:
+        tab_type = "all"
     page = max(int(request.args.get("page", "1") or "1"), 1)
     per_page = 10
     offset = (page - 1) * per_page
@@ -164,6 +219,13 @@ def results():
         offset=offset
     )
 
+    media_results = []
+    if tab_type in {"images", "videos"}:
+        media_results = _build_media_results(items, tab_type)
+        total = len(media_results)
+        if page > 1 and len(media_results) < per_page:
+            total = len(media_results)
+
     for item in items:
         item["snippet"] = Markup(item.get("snippet") or "")
 
@@ -173,8 +235,10 @@ def results():
     return render_template(
         "results.html",
         query=q,
+        active_tab=tab_type,
         shortcuts=shortcuts,
-        results=items,
+        results=items if tab_type == "all" else [],
+        media_results=media_results,
         total=total,
         page=page,
         per_page=per_page,

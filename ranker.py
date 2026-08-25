@@ -43,6 +43,13 @@ def _ensure_pages_table(conn: sqlite3.Connection) -> None:
                 url TEXT NOT NULL UNIQUE,
                 content TEXT NOT NULL,
                 image_url TEXT,
+                image_alt_text TEXT,
+                image_source_page TEXT,
+                video_url TEXT,
+                video_thumbnail TEXT,
+                video_title TEXT,
+                video_source TEXT,
+                video_duration TEXT,
                 fetched_at TEXT
             )
             """
@@ -54,10 +61,19 @@ def _ensure_pages_table(conn: sqlite3.Connection) -> None:
         conn.execute(
             "CREATE UNIQUE INDEX IF NOT EXISTS pages_url_unique ON pages(url)"
         )
-        if "image_url" not in cols:
-            conn.execute("ALTER TABLE pages ADD COLUMN image_url TEXT")
-        if "fetched_at" not in cols:
-            conn.execute("ALTER TABLE pages ADD COLUMN fetched_at TEXT")
+        for col_name, col_def in (
+            ("image_url", "TEXT"),
+            ("image_alt_text", "TEXT"),
+            ("image_source_page", "TEXT"),
+            ("video_url", "TEXT"),
+            ("video_thumbnail", "TEXT"),
+            ("video_title", "TEXT"),
+            ("video_source", "TEXT"),
+            ("video_duration", "TEXT"),
+            ("fetched_at", "TEXT"),
+        ):
+            if col_name not in cols:
+                conn.execute(f"ALTER TABLE pages ADD COLUMN {col_name} {col_def}")
         return
 
     # Migrate legacy schema: (title, url, content) with no primary key.
@@ -469,17 +485,57 @@ def upsert_page(
     url: str,
     content: str,
     image_url: str | None = None,
+    image_alt_text: str | None = None,
+    image_source_page: str | None = None,
+    video_url: str | None = None,
+    video_thumbnail: str | None = None,
+    video_title: str | None = None,
+    video_source: str | None = None,
+    video_duration: str | None = None,
 ) -> None:
     fetched_at = datetime.now(timezone.utc).isoformat()
     conn.execute(
         """
-        INSERT INTO pages(title, url, content, image_url, fetched_at)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT INTO pages(
+            title,
+            url,
+            content,
+            image_url,
+            image_alt_text,
+            image_source_page,
+            video_url,
+            video_thumbnail,
+            video_title,
+            video_source,
+            video_duration,
+            fetched_at
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(url) DO UPDATE SET
             title = excluded.title,
             content = excluded.content,
             image_url = excluded.image_url,
+            image_alt_text = excluded.image_alt_text,
+            image_source_page = excluded.image_source_page,
+            video_url = excluded.video_url,
+            video_thumbnail = excluded.video_thumbnail,
+            video_title = excluded.video_title,
+            video_source = excluded.video_source,
+            video_duration = excluded.video_duration,
             fetched_at = excluded.fetched_at
         """,
-        (title, url, content, image_url, fetched_at),
+        (
+            title,
+            url,
+            content,
+            image_url,
+            image_alt_text,
+            image_source_page,
+            video_url,
+            video_thumbnail,
+            video_title,
+            video_source,
+            video_duration,
+            fetched_at,
+        ),
     )
