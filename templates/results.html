@@ -47,6 +47,15 @@
           About {{ total }} result{{ '' if total == 1 else 's' }} for
           <span class="q">"{{ query }}"</span>
         </div>
+        {% endif %} {% if entity and entity.overview and entity.overview|trim %}
+        <section class="overview" aria-labelledby="overview-title">
+          <div class="overview-label" id="overview-title">AI Overview</div>
+          <p class="overview-text">{{ entity.overview }}</p>
+          <p class="warning">
+            Take Note That Entities that aren't famous enough for a overview
+            won't get a overview
+          </p>
+        </section>
         {% endif %} {% if not query %}
         <div class="empty">Type something to search.</div>
         {% elif results|length == 0 %} {% if shortcuts and shortcuts|length > 0

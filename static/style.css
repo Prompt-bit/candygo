@@ -579,6 +579,60 @@ mark {
   font-weight: 500;
 }
 
+.overview {
+  width: min(640px, 100%);
+  margin-bottom: 24px;
+  padding: 16px 18px;
+  border: 1px solid #e1e7ef;
+  border-radius: 10px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.overview-label {
+  margin-bottom: 8px;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.overview p {
+  margin: 0;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.overview .warning {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px solid #f2d39a;
+  border-radius: 8px;
+  background: #fff8e8;
+  color: #7a4b00;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.overview-text.is-typing::after {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 3px;
+  vertical-align: 0.05em;
+  background: #94a3b8;
+  border-radius: 50%;
+  content: "";
+  animation: overview-caret 0.8s steps(1) infinite;
+}
+
+@keyframes overview-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* Put results and panel side-by-side */
 .results-layout {
   display: flex;
@@ -628,6 +682,7 @@ mark {
   }
 
   .meta,
+  .overview,
   .section-title,
   .result,
   .empty,
@@ -676,6 +731,10 @@ mark {
 
   .knowledge-image {
     height: 160px;
+  }
+
+  .overview {
+    padding: 14px 15px;
   }
 }
 

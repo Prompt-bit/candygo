@@ -24,6 +24,8 @@
     "type": "Embryologist",
     "description": "Yuuhuu Wittika keeps most of her profile private, so she doesn't have a bio yet!",
     "image": "/static/yw.jpg",
+    "overview1": "Yuuhuu Wittika appears to be an embryologist associated with Jetanin Institute of Assisted Reproduction. Her work is related to embryology and assisted reproductive medicine, a field involving laboratory procedures that support fertility treatment. Limited public information is available about her professional background, education, and career, and she appears to keep much of her personal profile private.",
+    "overview2": "Yuuhuu Wittika appears to be an embryologist working with Jetanin Institute of Assisted Reproduction. She has a limited public presence, with relatively little information about her available online. Her professional role is associated with embryology and assisted reproduction. Yuuhuu Wittika appears to keep most details about her career and personal life private.",
     "facts": {
       "Status": "Alive",
       "Organization": "Jetanin Institute of Assisted Reproduction"
@@ -34,6 +36,19 @@
     "type": "Salesman",
     "description": "Decha Panjawatanakul keeps most of his profile private, so he doesn't have a bio yet!",
     "image": "/static/no.png",
+    "overview": [
+      "Decha Panjawatanakul appears to be a sales professional working with Kim Pai, a company involved in packaging and related products. His role appears to involve working with customers and supporting the company's sales activities. Limited public information is available about his professional background, and he appears to keep most details of his profile private.",
+
+      "Decha Panjawatanakul appears to work in sales at Kim Pai. His professional activities are associated with the company's customers and its packaging business. There is limited publicly available information about his career, education, or other professional activities.",
+
+      "Decha Panjawatanakul is associated with Kim Pai, where he appears to work in a sales role. His work involves the commercial side of the organization and interaction with customers. He maintains a limited public profile, so further information about his career and professional background is not widely available.",
+
+      "Decha Panjawatanakul appears to be a salesman associated with Kim Pai. His work is connected with customer relationships and sales within the company's packaging business. He appears to keep most information about his professional and personal background private.",
+
+      "Decha Panjawatanakul appears to work for Kim Pai in sales. His role is associated with serving customers and supporting business relationships for the company. Beyond his association with Kim Pai, relatively little information about his professional background is publicly available.",
+
+      "Decha Panjawatanakul is a sales professional who appears to be associated with Kim Pai and its packaging business. His work appears to include dealing with customers and supporting sales activities. He has a limited public presence, with few additional details about his career available online."
+    ],
     "facts": {
       "Status": "Alive",
       "Organization": "Kim Pai (No Information Provided for this Organization"
@@ -44,6 +59,9 @@
     "type": "Video sharing platform",
     "description": "YouTube is an online platform for watching, uploading, and sharing videos. It was founded in 2005 by Steve Chen, Chad Hurley, and Jawed Karim, and was acquired by Google in 2006.",
     "image": "static/youtube.avif",
+    "overview1": "YouTube is a global video-sharing service that allows people to watch, publish, and interact with video content online. Launched in 2005, the platform was created by Steve Chen, Chad Hurley, and Jawed Karim before being acquired by Google in 2006. YouTube has grown into a major platform for creators, viewers, businesses, musicians, educators, and media organizations. Its content ranges from personal videos and tutorials to entertainment, music, livestreams, podcasts, news, and YouTube Shorts. YouTube also provides tools for creators to manage channels, build audiences, and monetize eligible content. The service is owned by Google and operates as one of its major online platforms.",
+    "overview2": "YouTube is an online video-sharing platform where people can watch, upload, share, and discover videos from creators and organizations around the world. YouTube was founded in 2005 by Chad Hurley, Steve Chen, and Jawed Karim and was acquired by Google in 2006. The platform hosts a wide variety of content, including entertainment, music, education, gaming, news, tutorials, documentaries, livestreams, and short-form videos through YouTube Shorts. Creators can build channels, interact with viewers, livestream, and earn revenue through features such as advertising, memberships, and other monetization tools. YouTube is operated by Google and is one of the world's largest video platforms.",
+    "overview3": "YouTube is an online platform built around video, allowing people to discover, watch, publish, and share content with audiences around the world. Since launching in 2005, YouTube has grown from a simple video-sharing website into a large ecosystem of creators, viewers, businesses, artists, educators, and media organizations. The service supports traditional videos, YouTube Shorts, livestreams, music, podcasts, and other forms of video content. YouTube was founded by Chad Hurley, Steve Chen, and Jawed Karim and was acquired by Google in 2006. Today, it operates as part of Google and provides tools for creators to build channels, interact with audiences, and earn revenue from eligible content.",
     "facts": {
       "Status": "Active",
       "Founded": "Jawed Karim, Steve Chen and Chad Hurley"
@@ -52,6 +70,11 @@
   {
     "name": "Google",
     "type": "Search Engine",
+    "overview": [
+      "Google is a global technology company that develops internet services, software, computing platforms, and digital products used around the world. It began in 1998 with a search engine created by Larry Page and Sergey Brin and later expanded far beyond web search. Google's products include Chrome, Gmail, Maps, Drive, Photos, Android, Google Cloud, and Google Workspace, while the company also operates YouTube. Google is a subsidiary of Alphabet Inc. and continues to develop technologies across areas such as artificial intelligence, online advertising, cloud computing, mobile software, and information services.",
+      "Google is a search engine and technology company owned by Alphabet Inc. Its products include Google Search, Gmail, Google Maps, Google Drive, Chrome, Android, Google Cloud, and YouTube.",
+      "Google is a technology company that provides tools and services for finding information, communicating, working, navigating, and using the internet. The company was founded in 1998 by Larry Page and Sergey Brin after developing a search engine designed to organize and rank information on the web. Google later expanded into products such as Gmail, Google Maps, Chrome, Google Drive, Google Photos, Android, and Google Cloud, and it owns YouTube. Today, Google operates as a subsidiary of Alphabet Inc. and develops products across search, advertising, artificial intelligence, cloud computing, software, and consumer technology."
+    ],
     "description": "Google is a technology company and search engine owned by Alphabet Inc. It provides products and services including Search, Gmail, Google Maps, Google Drive, YouTube, and Android.",
     "image": "https://www.gstatic.com/identity/boq/policies/privacy/tos_2024/02-your-relationship-with-google-lightmode.svg",
     "facts": {
@@ -64,6 +87,19 @@
     "type": "Hospital",
     "description": "Jetanin Institude of Assisted Reproduction keeps most of their profile private, so they don't have a bio yet! Ask them!",
     "image": "static/jetanin.webp",
+    "overview": [
+      "Jetanin Institute for Assisted Reproduction is a fertility and reproductive medicine center in Thailand that provides services related to assisted reproduction. Its work includes fertility evaluation, laboratory procedures, and treatments designed to support people seeking reproductive care. The institute brings together physicians, embryologists, nurses, laboratory professionals, and other specialists involved in fertility treatment.",
+
+      "Jetanin is an assisted reproduction and fertility center based in Thailand. The organization provides reproductive medicine services supported by clinical and embryology laboratory teams. Its services cover different stages of fertility care, from consultation and evaluation to assisted reproductive procedures and laboratory work involving embryos.",
+
+      "Jetanin Institute for Assisted Reproduction is a healthcare organization specializing in fertility treatment and assisted reproductive medicine. Based in Thailand, Jetanin works with patients seeking support with fertility and provides clinical and laboratory services related to reproduction. Its team includes medical professionals and embryologists who work across different parts of the treatment process.",
+
+      "Jetanin is a Thai fertility center focused on reproductive medicine and assisted reproductive technology. The institute combines medical care with specialized laboratory work to provide fertility-related services. Its work involves professionals from several areas, including reproductive medicine and embryology, with services intended to support patients throughout fertility treatment.",
+
+      "Jetanin Institute for Assisted Reproduction provides specialized fertility and reproductive healthcare services in Thailand. The institute works in areas involving assisted reproductive technology, fertility treatment, and embryology. Its clinical and laboratory teams support patients through different stages of reproductive care while providing services that require both medical and laboratory expertise.",
+
+      "Jetanin is an organization in Thailand providing services in fertility care and assisted reproduction. Its work combines reproductive medicine with laboratory-based embryology and other specialized areas of fertility treatment. The institute serves people seeking reproductive care through a team of physicians, embryologists, and other healthcare professionals."
+    ],
     "facts": {
       "Status": "Active",
       "Founded": "Dr. Jongjate Aojanepong"

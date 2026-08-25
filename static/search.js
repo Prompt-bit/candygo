@@ -1,4 +1,24 @@
 (() => {
+  const overview = document.querySelector(".overview-text");
+  if (
+    overview &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const text = overview.textContent;
+    overview.textContent = "";
+    overview.classList.add("is-typing");
+
+    let index = 0;
+    const timer = window.setInterval(() => {
+      overview.textContent += text[index];
+      index += 1;
+      if (index >= text.length) {
+        window.clearInterval(timer);
+        overview.classList.remove("is-typing");
+      }
+    }, 1);
+  }
+
   const input = document.getElementById("search");
   const box = document.getElementById("suggestions");
   if (!input || !box) return;

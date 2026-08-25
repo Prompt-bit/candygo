@@ -33,6 +33,7 @@ from ranker import (
 )
 
 import json
+import random
 import re
 
 def find_entity(query):
@@ -48,6 +49,17 @@ def find_entity(query):
         name = entity.get("name", "").strip().lower()
 
         if name and re.search(rf"\b{re.escape(name)}\b", query):
+            overview = entity.get("overview")
+            if overview is None:
+                overview = [entity.get("overview1"), entity.get("overview2")]
+            if isinstance(overview, list):
+                overviews = [
+                    value
+                    for value in overview
+                    if isinstance(value, str) and value.strip()
+                ]
+                entity = dict(entity)
+                entity["overview"] = random.choice(overviews) if overviews else ""
             return entity
 
     return None
